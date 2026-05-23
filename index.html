@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Magnitudes Físicas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="hero">
+      <div class="hero-texto">
+        <p class="etiqueta">Actividad Evaluativa 3</p>
+        <h1>Calculadora de Magnitudes Físicas</h1>
+        <p class="resumen">Una herramienta web para resolver operaciones básicas de física con resultados claros y validación de datos.</p>
+        <p class="estudiante">Estudiante: Carlos Daniel Parra Balaguera</p>
+      </div>
+
+      <div class="panel-fisica" aria-label="Panel decorativo de magnitudes físicas">
+        <div class="panel-superior">
+          <span>Modo cálculo</span>
+          <strong>10 fórmulas</strong>
+        </div>
+        <div class="formula-principal">F = m · a</div>
+        <div class="linea-dato">
+          <span>Velocidad</span>
+          <strong>v = d / t</strong>
+        </div>
+        <div class="linea-dato">
+          <span>Energía</span>
+          <strong>Ec = m · v² / 2</strong>
+        </div>
+        <div class="linea-dato">
+          <span>Presión</span>
+          <strong>P = F / A</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="intro">
+      <div>
+        <p class="subtitulo">Laboratorio virtual</p>
+        <h2>Operaciones disponibles</h2>
+        <p>Ingresa los valores solicitados en cada sección y presiona el botón calcular. La aplicación valida campos vacíos, números inválidos y divisiones por cero.</p>
+      </div>
+      <div class="resumen-operaciones">
+        <span>10 cálculos</span>
+        <span>HTML + CSS + JavaScript</span>
+        <span>Validación automática</span>
+      </div>
+    </section>
+
+    <section class="calculadora">
+      <article class="tarjeta">
+        <h2><span>01</span> Velocidad</h2>
+        <p class="formula">v = d / t</p>
+        <label for="distanciaVelocidad">Distancia (m)</label>
+        <input type="number" id="distanciaVelocidad" placeholder="Ej: 100">
+        <label for="tiempoVelocidad">Tiempo (s)</label>
+        <input type="number" id="tiempoVelocidad" placeholder="Ej: 20">
+        <button onclick="calcularVelocidad()">Calcular</button>
+        <p class="resultado" id="resultadoVelocidad"></p>
+      </article>
+
+      <article class="tarjeta">
+        <h2><span>02</span> Aceleración</h2>
+        <p class="formula">a = (vf - vi) / t</p>
+        <label for="velocidadFinal">Velocidad final (m/s)</label>
+        <input type="number" id="velocidadFinal" placeholder="Ej: 30">
+        <label for="velocidadInicial">Velocidad inicial (m/s)</label>
+        <input type="number" id="velocidadInicial" placeholder="Ej: 10">
+        <label for="tiempoAceleracion">Tiempo (s)</label>
+        <input type="number" id="tiempoAceleracion" placeholder="Ej: 5">
+        <button onclick="calcularAceleracion()">Calcular</button>
+        <p class="resultado" id="resultadoAceleracion"></p>
+      </article>
+
+      <article class="tarjeta">
+        <h2><span>03</span> Fuerza</h2>
+        <p class="formula">F = m * a</p>
+        <label for="masaFuerza">Masa (kg)</label>
+        <input type="number" id="masaFuerza" placeholder="Ej: 12">
+        <label for="aceleracionFuerza">Aceleración (m/s²)</label>
+        <input type="number" id="aceleracionFuerza" placeholder="Ej: 4">
+        <button onclick="calcularFuerza()">Calcular</button>
+        <p class="resultado" id="resultadoFuerza"></p>
+      </article>
+
+      <article class="tarjeta">
+        <h2><span>04</span> Trabajo</h2>
+        <p class="formula">W = F * d</p>
+        <label for="fuerzaTrabajo">Fuerza (N)</label>
+        <input type="number" id="fuerzaTrabajo" placeholder="Ej: 50">
+        <label for="distanciaTrabajo">Distancia (m)</label>
+        <input type="number" id="distanciaTrabajo" placeholder="Ej: 8">
+        <button onclick="calcularTrabajo()">Calcular</button>
+        <p class="resultado" id="resultadoTrabajo"></p>
+      </article>
+
+      <article class="tarjeta">
+        <h2><span>05</span> Potencia</h2>
+        <p class="formula">P = W / t</p>
+        <label for="trabajoPotencia">Trabajo (J)</label>
+        <input type="number" id="trabajoPotencia" placeholder="Ej: 400">
+        <label for="tiempoPotencia">Tiempo (s)</label>
+        <input type="number" id="tiempoPotencia" placeholder="Ej: 10">
+        <button onclick="calcularPotencia()">Calcular</button>
+        <p class="resultado" id="resultadoPotencia"></p>
+      </article>
+
+      <article class="tarjeta">
+        <h2><span>06</span> Energía cinética</h2>
+        <p class="formula">Ec = (m · v²) / 2</p>
+        <label for="masaCinetica">Masa (kg)</label>
+        <input type="number" id="masaCinetica" placeholder="Ej: 5">
+        <label for="velocidadCinetica">Velocidad (m/s)</label>
+        <input type="number" id="velocidadCinetica" placeholder="Ej: 12">
+        <button onclick="calcularEnergiaCinetica()">Calcular</button>
+        <p class="resultado" id="resultadoCinetica"></p>
+      </article>
+
+      <article class="tarjeta">
+        <h2><span>07</span> Energía potencial</h2>
+        <p class="formula">Ep = m * g * h</p>
+        <label for="masaPotencial">Masa (kg)</label>
+        <input type="number" id="masaPotencial" placeholder="Ej: 8">
+        <label for="gravedadPotencial">Gravedad (m/s²)</label>
+        <input type="number" id="gravedadPotencial" value="9.8">
+        <label for="alturaPotencial">Altura (m)</label>
+        <input type="number" id="alturaPotencial" placeholder="Ej: 15">
+        <button onclick="calcularEnergiaPotencial()">Calcular</button>
+        <p class="resultado" id="resultadoPotencial"></p>
+      </article>
+
+      <article class="tarjeta">
+        <h2><span>08</span> Presión</h2>
+        <p class="formula">P = F / A</p>
+        <label for="fuerzaPresion">Fuerza (N)</label>
+        <input type="number" id="fuerzaPresion" placeholder="Ej: 100">
+        <label for="areaPresion">Área (m²)</label>
+        <input type="number" id="areaPresion" placeholder="Ej: 4">
+        <button onclick="calcularPresion()">Calcular</button>
+        <p class="resultado" id="resultadoPresion"></p>
+      </article>
+
+      <article class="tarjeta">
+        <h2><span>09</span> Densidad</h2>
+        <p class="formula">ρ = m / V</p>
+        <label for="masaDensidad">Masa (kg)</label>
+        <input type="number" id="masaDensidad" placeholder="Ej: 20">
+        <label for="volumenDensidad">Volumen (m³)</label>
+        <input type="number" id="volumenDensidad" placeholder="Ej: 5">
+        <button onclick="calcularDensidad()">Calcular</button>
+        <p class="resultado" id="resultadoDensidad"></p>
+      </article>
+
+      <article class="tarjeta">
+        <h2><span>10</span> Peso</h2>
+        <p class="formula">W = m * g</p>
+        <label for="masaPeso">Masa (kg)</label>
+        <input type="number" id="masaPeso" placeholder="Ej: 70">
+        <label for="gravedadPeso">Gravedad (m/s²)</label>
+        <input type="number" id="gravedadPeso" value="9.8">
+        <button onclick="calcularPeso()">Calcular</button>
+        <p class="resultado" id="resultadoPeso"></p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto de Construcción de Algoritmos - Carlos Daniel Parra Balaguera</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
